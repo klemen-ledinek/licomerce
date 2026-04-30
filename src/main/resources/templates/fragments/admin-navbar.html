@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<!--
+    Reusable navbar fragment for all admin pages.
+
+    Usage:
+        <div th:replace="~{fragments/admin-navbar :: adminNavbar}"></div>
+-->
+<nav th:fragment="adminNavbar" class="navbar navbar-dark bg-danger">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/admin"
+           th:text="'⚙ ' + #{admin.panel}">⚙ Admin Panel</a>
+
+        <div class="d-flex align-items-center gap-2">
+
+            <a href="/" class="btn btn-outline-light btn-sm" th:text="#{admin.view_site}">View Site →</a>
+
+            <!-- Language dropdown — same pattern as the user-facing navbar -->
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-light dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        th:text="${#locale.language.toUpperCase()}">EN</button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li th:if="${#locale.language != 'en'}">
+                        <a class="dropdown-item" href="?lang=en">English</a>
+                    </li>
+                    <li th:if="${#locale.language != 'sl'}">
+                        <a class="dropdown-item" href="?lang=sl">Slovenščina</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Maven build output
+target/
+
+# Uploaded files (generated at runtime)
+uploads/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven wrapper jar (downloaded on demand)
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot DevTools restart trigger
+.reloadtrigger
+
+# Log files
+*.log
+logs/
+
+# Environment / secrets
+.env
+*.env
+application-local.properties

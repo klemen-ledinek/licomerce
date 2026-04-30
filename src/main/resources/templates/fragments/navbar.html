@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<!--
+    Reusable navbar fragment for all user-facing pages.
+
+    Usage:
+        <div th:replace="~{fragments/navbar :: navbar('home')}"></div>
+        <div th:replace="~{fragments/navbar :: navbar('shop')}"></div>
+
+    ${#locale.language} — built-in Thymeleaf expression, returns "en" / "sl" etc.
+    It reflects the current locale set by CookieLocaleResolver.
+    Used to show the active language on the button and hide it from the dropdown.
+-->
+<nav th:fragment="navbar(activePage)" class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+            <img th:if="${siteSettings.logoFileName != null}"
+                 th:src="@{'/uploads/' + ${siteSettings.logoFileName}}"
+                 height="28" class="rounded" alt="Logo">
+            <span th:text="${siteSettings.siteName}">LiComerce</span>
+        </a>
+
+        <div class="navbar-nav ms-auto flex-row align-items-center gap-3">
+
+            <a th:href="@{/}"
+               th:text="#{nav.home}"
+               th:class="${activePage == 'home'} ? 'nav-link active' : 'nav-link'">Home</a>
+
+            <a th:href="@{/shop}"
+               th:text="#{nav.shop}"
+               th:class="${activePage == 'shop'} ? 'nav-link active' : 'nav-link'">Shop</a>
+
+            <!-- Language dropdown — shows only the active language code on the button.
+                 Clicking reveals only the OTHER languages as options. -->
+            <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-outline-light dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        th:text="${#locale.language.toUpperCase()}">EN</button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li th:if="${#locale.language != 'en'}">
+                        <a class="dropdown-item" href="?lang=en">English</a>
+                    </li>
+                    <li th:if="${#locale.language != 'sl'}">
+                        <a class="dropdown-item" href="?lang=sl">Slovenščina</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>
